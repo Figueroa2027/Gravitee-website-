@@ -19,12 +19,12 @@ const SKUS = {
   'pack-pastel': ['The Pastel Edit 3-pack', PACK], 'pack-violet': ['The Violet Edit 3-pack', PACK],
   'pack-monochrome': ['The Monochrome Edit 3-pack', PACK], 'pack-wild': ['The Wild Edit 3-pack', PACK],
   'single-pink': ['Single short band, Pink (Medium)', SINGLE], 'single-purple': ['Single short band, Purple (Heavy)', SINGLE],
-  'single-green': ['Single short band, Green (Light)', SINGLE]
+  'single-mint-green': ['Single short band, Mint Green (Light)', SINGLE]
 };
 // Each long print comes in one strength only.
 SKUS['long-orange-heavy'] = ['The Leopard Edit long band, Orange leopard (Heavy)', LONG];
 SKUS['long-gray-medium'] = ['The Leopard Edit long band, Gray leopard (Medium)', LONG];
-SKUS['long-mint-light'] = ['The Leopard Edit long band, Mint leopard (Light)', LONG];
+SKUS['long-pastel-light'] = ['The Leopard Edit long band, Pastel leopard (Light)', LONG];
 
 const ALLOWED_ORIGINS = [SITE, 'https://graviteeactivewear.com', 'https://figueroa2027.github.io'];
 
