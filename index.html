@@ -163,12 +163,13 @@ footer nav a{color:var(--off)}
 .df .msg{font-size:13px;color:var(--soft);min-height:1.3em}
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--off);padding:12px 20px;font-size:14px;transition:.25s;z-index:40;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.open .toast{bottom:auto;top:84px}
 .preview{font-size:12px;opacity:.7}
 .skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--off);padding:12px 18px;font:600 13px Archivo,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
 .skip:focus{top:12px}
 .hero :focus-visible,.singles :focus-visible,.close :focus-visible,footer :focus-visible,.cookie :focus-visible{outline-color:var(--off)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:35;max-width:560px;margin-inline:auto;background:var(--ink);color:var(--off);padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;font-size:14px;line-height:1.5;box-shadow:0 10px 30px rgb(0 0 0/.25)}
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:29;max-width:560px;margin-inline:auto;background:var(--ink);color:var(--off);padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;font-size:14px;line-height:1.5;box-shadow:0 10px 30px rgb(0 0 0/.25)}
 .cookie p{flex:1 1 260px}
 .cookie .btn{min-height:44px;padding:0 24px}
 .cookie[hidden]{display:none}
@@ -363,7 +364,7 @@ dialog .txt ul{margin:0;padding-left:20px}
     <h3>Ads and tracking</h3>
     <p>We do not use advertising or tracking cookies on this site.</p>
     <h3>Orders and payments</h3>
-    <p>Checkout is not open, so this site does not collect payment or shipping details. We will update this policy before it does.</p>
+    <p>When you check out, you pay on a secure checkout page run by Square. Square collects your name, email, shipping address and card details, and shares your order and shipping details with us so we can send your order. We never see your full card number. Square's own privacy policy also applies.</p><p>We use your order details only to fill your order, answer you and keep our business records. We don't sell your information.</p>
     <h3>Your questions and requests</h3>
     <p>To ask what information we have about you, or to ask us to correct or delete it, email <a href="mailto:info@graviteeactivewear.com">info@graviteeactivewear.com</a>.</p>
   </div>
@@ -390,7 +391,7 @@ const LV=['Light','Medium','Heavy'];
 // LAUNCH SETTINGS. Prices are in dollars; null hides the price. Checkout stays off until CHECKOUT_URL is set.
 const PRICE={pack:24.99,single:12.95,long:19.99};
 const SHIP={fee:6.95,freeOver:35}; // also update the shipping policy text and chat answer
-const CHECKOUT_URL='';
+const CHECKOUT_URL='https://gravitee-checkout.curly-math-7c83.workers.dev/';
 // Set to true once the site is live on Netlify with form detection on. Sign-ups are not saved while this is false.
 const SIGNUP_ON=false;
 const money=n=>'$'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');
@@ -464,7 +465,7 @@ const ANSWERS=[
  [/return|refund|exchange/,`You can return unused bands in their original packaging within 30 days of delivery. The cost of return shipping is deducted from your refund. Email ${MAIL} with your order number to start. See Shipping and returns at the bottom of the site for details.`],
  [/ship|deliver|track/,`Shipping is $6.95, or free on orders of $35 or more. We ship within the United States. Please allow 5 to 7 business days for us to process your order, plus delivery time.`],
  [/price|cost|how much|discount|sale\b/,`Short band 3-packs are ${money(PRICE.pack)}, single short bands are ${money(PRICE.single)} and long bands are ${money(PRICE.long)}. Shipping is ${money(SHIP.fee)}, or free on orders of ${money(SHIP.freeOver)} or more.`],
- [/checkout|check out|\bpay|order|\bbuy|purchase/,`You can add items to your bag now, but checkout isn't open yet. Email ${MAIL} if you have a question about ordering.`],
+ [/checkout|check out|\bpay|order|\bbuy|purchase/,`Add bands to your bag, then tap Checkout. You'll pay on a secure Square page and get a receipt by email. Questions about an order? Email ${MAIL}.`],
  [/romper|activewear|cloth|outfit|legging|\bsize|sizing/,`Our activewear is coming soon, starting with long-sleeve wrap rompers in baby pink and black. Sizes aren't posted yet.`],
  [/light|medium|heavy|which band|what band|beginner|resistance level|start with/,`Each short band 3-pack has a light, medium and heavy band. Long bands come in all three strengths too. If you're new to bands, light is a good place to start. Move up when you can finish your reps with control.`],
  [/long/,`Our long bands come in orange, gray and mint leopard, each in light, medium or heavy.`],
