@@ -5,6 +5,10 @@
 // Nothing has to be set up in Square first: the service finds GRAVITEE's location itself
 // and sends each band as a named line with its price, so no Square item ids are needed.
 
+// PAUSE SWITCH: true = no new checkouts (the site's bag shows "Checkout opens soon"). Set to false to reopen.
+// Paused 12-27 until GRAVITEE's Florida sales tax registration is done.
+const CHECKOUT_PAUSED = true;
+
 const SHIPPING_CENTS = 695;   // $6.95 (matches the site)
 const FREE_OVER_CENTS = 3500; // free shipping at $35+
 const FL_TAX = { name: 'Florida sales tax', percentage: '7.5' }; // only added when the shopper says the order ships to Florida
@@ -57,8 +61,9 @@ export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '';
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(origin) });
-    if (req.method !== 'POST') return reply({ ok: true, service: 'GRAVITEE checkout', ...(env.SQUARE_TOKEN ? await (async () => { const l = await getLocation(env); return { square_connected: !!l, card_payments_on: !!(l && l.cards) }; })() : { square_connected: false }) }, 200, origin);
+    if (req.method !== 'POST') return reply({ ok: true, service: 'GRAVITEE checkout', paused: CHECKOUT_PAUSED, ...(env.SQUARE_TOKEN ? await (async () => { const l = await getLocation(env); return { square_connected: !!l, card_payments_on: !CHECKOUT_PAUSED && !!(l && l.cards) }; })() : { square_connected: false }) }, 200, origin);
     if (!ALLOWED_ORIGINS.includes(origin)) return reply({ error: 'Not allowed.' }, 403, origin);
+    if (CHECKOUT_PAUSED) return reply({ error: 'Online checkout opens soon. Email info@graviteeactivewear.com to order.' }, 503, origin);
     if (!env.SQUARE_TOKEN) return reply({ error: 'Checkout is not open yet.' }, 503, origin);
     const location = await getLocation(env);
     if (!location) return reply({ error: 'Checkout is busy right now. Please try again in a minute.' }, 502, origin);
