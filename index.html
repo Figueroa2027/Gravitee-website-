@@ -479,7 +479,7 @@ const ANSWERS=[
  [/^(hi|hey|hello|good (morning|afternoon|evening))\b/,`Hi! What can I help you find?`]
 ];
 const say=(t,me)=>{const p=document.createElement('p');if(me)p.className='me';const s=document.createElement('span');s.className='sr';s.textContent=me?'You: ':'GRAVITEE: ';p.append(s,t);$('log').append(p);$('log').scrollTop=$('log').scrollHeight};
-const ask=q=>{say(q,true);const t=q.toLowerCase(),a=ANSWERS.find(x=>x[0].test(t));say(a?a[1]:`I don't have an answer for that. Email ${MAIL} and the team can help.`)};
+const ask=q=>{say(q,true);const t=q.toLowerCase(),a=ANSWERS.find(x=>x[0].test(t));if(a&&a[1].startsWith('Add bands to your bag')&&payOn===false){say(`Online checkout opens soon. To order now, email ${MAIL}.`);return}say(a?a[1]:`I don't have an answer for that. Email ${MAIL} and the team can help.`)};
 $('quick').innerHTML=['Which band should I start with?','When is activewear coming?','Contact the team'].map(q=>`<button type="button">${q}</button>`).join('');
 $('quick').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
 $('chatForm').onsubmit=e=>{e.preventDefault();const q=$('chatIn').value.trim();if(!q)return;$('chatIn').value='';ask(q)};
