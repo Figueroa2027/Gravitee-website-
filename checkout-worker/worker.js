@@ -1,28 +1,28 @@
 // GRAVITEE Activewear checkout service (Cloudflare Worker, free plan).
-// Gets the bag from graviteeactivewear.com and asks GRAVITEE's own Square account for ONE checkout page.
-// Prices and shipping are decided here, never by the shopper's browser.
+// Gets the bag from the website and asks GRAVITEE's own Square account for ONE checkout page.
+// Prices, tax and shipping are decided here, never by the shopper's browser.
 // Needs one secret in Cloudflare: SQUARE_TOKEN (GRAVITEE's Square production access token, NOT Cosmetic Society's).
-//
-// TO FILL IN once GRAVITEE's Square account and items exist:
-//   LOCATION, FL_TAX, and the Square variation id for every SKU below (prices already match the site).
+// Nothing has to be set up in Square first: the service finds GRAVITEE's location itself
+// and sends each band as a named line with its price, so no Square item ids are needed.
 
-const LOCATION = '';          // GRAVITEE Square location id
-const FL_TAX = '';            // GRAVITEE Square Florida tax id ('' = no tax line)
 const SHIPPING_CENTS = 695;   // $6.95 (matches the site)
 const FREE_OVER_CENTS = 3500; // free shipping at $35+
+const FL_TAX = { name: 'Florida sales tax', percentage: '7.5' }; // only added when the shopper says the order ships to Florida
 const SITE = 'https://www.graviteeactivewear.com';
 const SUPPORT_EMAIL = 'info@graviteeactivewear.com';
 const SQ = 'https://connect.squareup.com/v2';
 const VERSION = '2025-10-16';
 
-// Website SKU -> [Square variation id, price in cents]. The SKUs match what the website sends.
+// Website SKU -> [name on the Square receipt, price in cents]. The SKUs match what the website sends.
+const PACK = 2499, SINGLE = 1295, LONG = 1999;
 const SKUS = {
-  'pack-pastel': ['', 2499], 'pack-violet': ['', 2499], 'pack-monochrome': ['', 2499], 'pack-wild': ['', 2499],
-  'single-pink': ['', 1295], 'single-purple': ['', 1295], 'single-green': ['', 1295],
-  'long-orange-light': ['', 1999], 'long-orange-medium': ['', 1999], 'long-orange-heavy': ['', 1999],
-  'long-gray-light': ['', 1999], 'long-gray-medium': ['', 1999], 'long-gray-heavy': ['', 1999],
-  'long-mint-light': ['', 1999], 'long-mint-medium': ['', 1999], 'long-mint-heavy': ['', 1999]
+  'pack-pastel': ['The Pastel Edit 3-pack', PACK], 'pack-violet': ['The Violet Edit 3-pack', PACK],
+  'pack-monochrome': ['The Monochrome Edit 3-pack', PACK], 'pack-wild': ['The Wild Edit 3-pack', PACK],
+  'single-pink': ['Single short band, Pink', SINGLE], 'single-purple': ['Single short band, Purple', SINGLE],
+  'single-green': ['Single short band, Green', SINGLE]
 };
+for (const c of ['orange', 'gray', 'mint']) for (const l of ['light', 'medium', 'heavy'])
+  SKUS[`long-${c}-${l}`] = [`The Leopard Edit long band, ${c[0].toUpperCase() + c.slice(1)} leopard, ${l[0].toUpperCase() + l.slice(1)}`, LONG];
 
 const ALLOWED_ORIGINS = [SITE, 'https://graviteeactivewear.com', 'https://figueroa2027.github.io'];
 
@@ -37,13 +37,26 @@ function cors(origin) {
 const reply = (body, status, origin) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...cors(origin) } });
 
+// GRAVITEE's main Square location, looked up once and remembered while the service stays warm.
+let cachedLocation = null;
+async function getLocation(env) {
+  if (cachedLocation) return cachedLocation;
+  const r = await fetch(SQ + '/locations', { headers: { 'Authorization': 'Bearer ' + env.SQUARE_TOKEN, 'Square-Version': VERSION } });
+  if (!r.ok) { console.log('locations error', r.status, await r.text()); return null; }
+  const list = ((await r.json()).locations || []).filter(l => l.status === 'ACTIVE');
+  cachedLocation = (list.find(l => l.type === 'PHYSICAL') || list[0] || {}).id || null;
+  return cachedLocation;
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '';
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(origin) });
-    if (req.method !== 'POST') return reply({ ok: true, service: 'GRAVITEE checkout' }, 200, origin);
+    if (req.method !== 'POST') return reply({ ok: true, service: 'GRAVITEE checkout', square_connected: !!(env.SQUARE_TOKEN && await getLocation(env)) }, 200, origin);
     if (!ALLOWED_ORIGINS.includes(origin)) return reply({ error: 'Not allowed.' }, 403, origin);
-    if (!LOCATION || !env.SQUARE_TOKEN) return reply({ error: 'Checkout is not open yet.' }, 503, origin);
+    if (!env.SQUARE_TOKEN) return reply({ error: 'Checkout is not open yet.' }, 503, origin);
+    const location = await getLocation(env);
+    if (!location) return reply({ error: 'Checkout is busy right now. Please try again in a minute.' }, 502, origin);
 
     let items, florida;
     try { const b = await req.json(); items = b.items; florida = b.fl === true; } catch (e) { return reply({ error: 'Your bag could not be read.' }, 400, origin); }
@@ -52,13 +65,12 @@ export default {
     const qty = {};
     for (const it of items) {
       const q = Math.floor(Number(it && it.q)), s = SKUS[it && it.v];
-      if (!s || !s[0] || !s[1] || !(q >= 1 && q <= 10)) return reply({ error: 'Something in your bag is not available. Please remove it and try again.' }, 400, origin);
+      if (!s || !(q >= 1 && q <= 10)) return reply({ error: 'Something in your bag is not available. Please remove it and try again.' }, 400, origin);
       qty[it.v] = Math.min(10, (qty[it.v] || 0) + q);
     }
     const skus = Object.keys(qty);
     const subtotal = skus.reduce((t, k) => t + SKUS[k][1] * qty[k], 0);
     const shipping = FREE_OVER_CENTS && subtotal >= FREE_OVER_CENTS ? 0 : SHIPPING_CENTS;
-    const tax = florida && FL_TAX;
 
     const r = await fetch(SQ + '/online-checkout/payment-links', {
       method: 'POST',
@@ -66,11 +78,11 @@ export default {
       body: JSON.stringify({
         idempotency_key: crypto.randomUUID(),
         order: {
-          location_id: LOCATION,
+          location_id: location,
           source: { name: 'graviteeactivewear.com' },
           pricing_options: { auto_apply_taxes: false },
-          line_items: skus.map(k => ({ catalog_object_id: SKUS[k][0], quantity: String(qty[k]) })),
-          ...(tax ? { taxes: [{ uid: 'fl-tax', catalog_object_id: FL_TAX, scope: 'ORDER' }] } : {}),
+          line_items: skus.map(k => ({ name: SKUS[k][0], quantity: String(qty[k]), base_price_money: { amount: SKUS[k][1], currency: 'USD' }, metadata: { sku: k } })),
+          ...(florida ? { taxes: [{ uid: 'fl-tax', name: FL_TAX.name, percentage: FL_TAX.percentage, scope: 'ORDER' }] } : {}),
           metadata: { ship_state_chosen: florida ? 'FL' : 'OTHER' }
         },
         ...(florida ? { pre_populated_data: { buyer_address: { country: 'US', administrative_district_level_1: 'FL' } } } : {}),
