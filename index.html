@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRAVITEE Activewear</title>
+<meta name="claude:search" content="A shop website for GRAVITEE, a fitness brand made for motion. Visitors browse short loop band 3-packs, single short bands, long resistance bands in light, medium and heavy, and a coming-soon activewear line, then add bands to a bag. Includes shipping and returns details, an email signup, an automated help chat, accessibility settings, cookie choices and a privacy policy. Premium athletic look in black and off-white with large photos.">
+<meta name="description" content="GRAVITEE fitness essentials. Made for motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--off:#f4f1ec;--off2:#ebe6df;--ink:#0b0b0b;--soft:#625b55;--line:#ddd6ce}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--off);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;line-height:1.04;font-weight:500}
+h1{font:900 clamp(28px,3.8vw,50px)/1 Archivo,Arial Black,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+h2{font:800 clamp(34px,4.6vw,60px)/1.02 Archivo,Arial,sans-serif;letter-spacing:-.02em}
+h3{font:600 19px Archivo,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.kick{font:600 13px Archivo,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.logo{font:700 22px Archivo,Arial,sans-serif;letter-spacing:.08em;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 32px;background:var(--ink);color:var(--off);font:600 13px Archivo,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);cursor:pointer}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.inv{background:var(--off);color:var(--ink);border-color:var(--off)}
+.btn:hover{opacity:.85}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(64px,9vw,120px) max(4vw,16px)}
+.wrap{max-width:1280px;margin:auto}
+
+.bar{background:var(--ink);color:var(--off);text-align:center;padding:9px 16px;font-size:12px}
+header{position:sticky;top:0;z-index:20;background:var(--off);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:28px;padding:16px max(4vw,16px)}
+nav{display:flex;gap:28px;margin-inline-start:auto}
+nav a{text-decoration:none;font:600 12px Archivo,Arial,sans-serif;letter-spacing:.16em}
+.bag{background:none;border:0;min-height:44px;font:600 12px Archivo,Arial,sans-serif;letter-spacing:.16em}
+.menu{display:none;background:none;border:0;min-height:44px;padding:0 4px;font:600 12px Archivo,Arial,sans-serif;letter-spacing:.16em}
+@media(max-width:760px){header{flex-wrap:wrap;gap:12px 20px}.menu{display:block;margin-inline-start:auto}.bag{margin-inline-start:0}
+ header nav{display:none;order:3;flex-basis:100%;flex-direction:column;gap:0;margin:0 calc(-1*max(4vw,16px)) -16px;border-top:1px solid var(--line)}
+ header.nav-open nav{display:flex}
+ header nav a{padding:16px max(4vw,16px);border-bottom:1px solid var(--line);font-size:13px}}
+
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:var(--ink)}
+.hero .pic{background:url(images/hero-two-models.jpg) center/cover;aspect-ratio:1400/926}
+.hero .in{color:var(--off);display:flex;flex-direction:column;justify-content:center;gap:22px;padding:clamp(40px,6vw,96px) max(5vw,20px)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero .in p{font-size:18px}
+.hero .mark{font:800 clamp(40px,5vw,64px)/1 Archivo,Arial,sans-serif;letter-spacing:.04em;margin-bottom:-6px}
+.hero .slogan{font-size:clamp(15px,1.6vw,20px);letter-spacing:.3em;margin-top:-8px}
+.hero .btn{align-self:flex-start}
+
+
+.sec-head{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head p.sub{color:var(--soft);font-size:17px}
+.grid{display:grid;gap:clamp(14px,2.4vw,32px);grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .btn{padding:0 14px;align-self:stretch}.card h3{font-size:15px}}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+@media(max-width:900px){.grid.two{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;gap:12px}
+.ph{aspect-ratio:4/5;background:var(--off2);overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.03)}
+.soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;color:var(--soft)}
+.soon .disc{width:58%;aspect-ratio:3/1;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#fbf9f6,#ddd5cb);box-shadow:0 18px 24px -14px rgb(0 0 0/.25)}
+.soon .logo{font-size:15px;color:var(--ink);opacity:.5}
+.soon small{font-size:13px}
+.card .meta{color:var(--soft);font-size:14px;margin-top:-6px}
+.card .btn{margin-top:auto;align-self:flex-start;min-height:44px;padding:0 22px}
+
+.singles{background:var(--ink);color:var(--off)}
+.singles .sec-head p.sub{color:#bdb6ae}
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.chip{display:flex;align-items:center;gap:12px;background:transparent;border:1px solid #3a3a3a;padding:10px 22px 10px 10px;min-height:56px;font:600 13px Archivo,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.chip i{width:34px;height:34px;border-radius:50%}
+.chip[aria-pressed=true]{border-color:var(--off)}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,32px)}
+@media(max-width:640px){.sgrid{gap:10px}.sgrid .btn{padding:0 6px;align-self:stretch;font-size:11px;letter-spacing:.1em}.sgrid h3{font-size:14px}}
+.singles .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:28px}
+
+.logo small{display:block;font-size:.42em;letter-spacing:.42em;font-weight:600;margin-top:2px;opacity:.75}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vw,36px)}
+.feat .ph{aspect-ratio:1}
+.feat .card .row{flex-direction:column;align-items:flex-start;flex:1}
+.feat .card .row .btn{margin-top:auto}
+@media(max-width:1000px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.feat .card .row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.feat .card .btn{margin:0}
+.more-h{margin:clamp(40px,5vw,64px) 0 18px}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.6vw,36px)}
+.mini{display:block;gap:20px;align-items:center;border-top:1px solid var(--line);padding-top:18px}
+.mini .pat{aspect-ratio:1;border-radius:50%}
+.mini .t{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.mini .meta::after{content:" · Photo coming soon";opacity:.7}
+.mini .meta{color:var(--soft);font-size:14px}
+.mini .btn{min-height:44px;padding:0 22px}
+.pat.mono{background:radial-gradient(circle at 25% 30%,#111 9%,transparent 10%),radial-gradient(circle at 70% 25%,#111 8%,transparent 9%),radial-gradient(circle at 55% 65%,#111 10%,transparent 11%),radial-gradient(circle at 22% 75%,#111 7%,transparent 8%),radial-gradient(circle at 85% 70%,#111 7%,transparent 8%),#f5f2ee;border:1px solid var(--line)}
+.pat.wild{background:radial-gradient(circle at 25% 30%,#e88aa8 9%,transparent 10%),radial-gradient(circle at 70% 25%,#111 8%,transparent 9%),radial-gradient(circle at 55% 65%,#ec8a3a 10%,transparent 11%),radial-gradient(circle at 22% 75%,#111 7%,transparent 8%),radial-gradient(circle at 85% 70%,#e88aa8 7%,transparent 8%),#f7f4f0;border:1px solid var(--line)}
+@media(max-width:520px){.feat .btn{align-self:stretch}.feat h3{font-size:15px}}
+.lband{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.lband img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.lband .opts{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.lband .lab{font:600 12px Archivo,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:-12px}
+@media(max-width:860px){.lband{grid-template-columns:1fr}}
+.levels{display:flex;gap:8px;flex-wrap:wrap}
+.lv{border:1px solid var(--line);background:transparent;min-height:44px;padding:0 18px;font:600 12px Archivo,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.lv[aria-pressed=true]{background:var(--ink);color:var(--off);border-color:var(--ink)}
+.cols{display:flex;gap:8px}
+.cols button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--off);display:grid;place-items:center;padding:0}
+.cols button i{width:30px;height:30px;border-radius:50%;border:1px solid var(--line)}
+.cols button[aria-pressed=true]{border:1.5px solid var(--ink)}
+.long .ph{aspect-ratio:5/4}
+.long .card{gap:14px}
+
+.coming{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--off2)}
+.coming .vis{min-height:560px;position:relative;overflow:hidden}
+.coming .vis::before{content:"";position:absolute;inset:0;background:url(images/models-pink-black.jpg) center top/cover;transform-origin:50% 0;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(6%) scale(1.2)}to{transform:translateX(-6%) scale(1.2)}}
+.feat .ph img{animation:sway 5s ease-in-out infinite alternate}
+.feat .card:nth-child(2n) .ph img{animation-delay:-2.5s}
+@keyframes sway{from{transform:scale(1.1) rotate(-2.5deg)}to{transform:scale(1.1) rotate(2.5deg)}}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease-out,transform .8s ease-out}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}.rv{opacity:1;transform:none}}
+.coming .t{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:clamp(40px,7vw,110px)}
+.coming .t p{font-size:17px;color:var(--soft);max-width:28em}
+.coming .t .btn{align-self:flex-start}
+.signup .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,64px);align-items:center}
+.signup .txt2{display:flex;flex-direction:column;gap:14px}.signup .txt2 p{color:var(--soft);font-size:17px}
+.signup form{display:flex;flex-direction:column;gap:14px}
+.signup .line1{display:flex;flex-wrap:wrap;gap:10px}
+.signup input[type=email]{flex:1 1 220px;min-height:50px;padding:0 16px;background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:0;font:16px Inter,sans-serif}
+.signup label.ok{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.signup label.ok input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--ink)}
+.signup .lbl{font-weight:600;font-size:15px}.signup .msg{min-height:1.5em;font-size:15px}
+.signup .hp{display:none}
+@media(max-width:860px){.coming{grid-template-columns:1fr}.coming .vis{min-height:80vw}}
+
+.close{background:var(--ink);color:var(--off);text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.close p{color:#bdb6ae;max-width:30em}
+.close .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+footer{background:var(--ink);color:#bdb6ae;border-top:1px solid #262626;padding:30px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;font-size:13px}
+footer .logo{color:var(--off);font-size:18px}
+footer nav{display:flex;flex-wrap:wrap;margin:0;gap:20px}
+footer nav a{color:var(--off)}
+
+.scrim{position:fixed;inset:0;background:rgb(0 0 0/.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--off);z-index:31;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line)}
+.x{background:none;border:0;font-size:26px;min-width:44px;min-height:44px}
+.items{flex:1;overflow:auto;padding:0 22px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+.it small{display:block;color:var(--soft)}
+.q{display:flex;align-items:center;border:1px solid var(--line)}
+.q button{background:none;border:0;min-width:36px;min-height:40px}
+.empty{color:var(--soft);text-align:center;padding:40px 0}
+.df{padding:18px 22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.df .msg{font-size:13px;color:var(--soft);min-height:1.3em}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--off);padding:12px 20px;font-size:14px;transition:.25s;z-index:40;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.preview{font-size:12px;opacity:.7}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--off);padding:12px 18px;font:600 13px Archivo,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.skip:focus{top:12px}
+.hero :focus-visible,.singles :focus-visible,.close :focus-visible,footer :focus-visible,.cookie :focus-visible{outline-color:var(--off)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:35;max-width:560px;margin-inline:auto;background:var(--ink);color:var(--off);padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;font-size:14px;line-height:1.5;box-shadow:0 10px 30px rgb(0 0 0/.25)}
+.cookie p{flex:1 1 260px}
+.cookie .btn{min-height:44px;padding:0 24px}
+.cookie[hidden]{display:none}
+footer .help{flex-basis:100%;color:#bdb6ae}
+.price{font:600 15px Archivo,Arial,sans-serif;letter-spacing:.06em;margin-top:6px}
+.totals div{display:flex;justify-content:space-between;font-size:14px}.totals p{font-size:12px;color:var(--soft)}
+.fl{border:0;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.fl legend{font:600 12px Archivo,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:6px;padding:0}.fl[hidden]{display:none}
+footer nav button{background:none;border:0;padding:0;min-height:44px;color:var(--off);font:500 13px Inter,sans-serif;text-decoration:underline;text-underline-offset:4px}
+footer{padding-bottom:96px}
+.fab{position:fixed;bottom:18px;z-index:25;min-height:52px;background:var(--ink);color:var(--off);border:1px solid var(--off);border-radius:26px;padding:0 22px;font:600 14px Archivo,Arial,sans-serif}
+#chatBtn{right:16px}#a11yBtn{left:16px;width:52px;padding:0;display:grid;place-items:center}
+.fab:focus-visible{outline:3px solid var(--off);box-shadow:0 0 0 6px var(--ink)}
+.chat{position:fixed;right:16px;bottom:82px;z-index:29;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100dvh - 110px));background:var(--off);border:1px solid var(--ink);display:flex;flex-direction:column;box-shadow:0 14px 40px rgb(0 0 0/.3)}
+.chat[hidden]{display:none}
+.chat .top{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--off);padding:6px 8px 6px 18px}
+.chat .top :focus-visible{outline-color:var(--off)}
+.log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5}
+.log p{max-width:88%;padding:10px 14px;background:var(--off2);overflow-wrap:anywhere}
+.log p.me{align-self:flex-end;background:var(--ink);color:var(--off)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.quick button{min-height:44px;padding:0 14px;background:none;border:1px solid var(--ink);font-size:14px}
+.chat form{display:flex;border-top:1px solid var(--line)}
+.chat input{flex:1;border:0;background:#fff;color:var(--ink);padding:0 16px;min-height:52px;font:16px Inter,sans-serif}
+.chat input:focus-visible{outline-offset:-3px}
+.chat form .btn{padding:0 18px;min-height:52px}
+dialog{width:min(640px,calc(100vw - 24px));max-height:88dvh;padding:0;border:1px solid var(--ink);background:var(--off);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+dialog .dh{position:sticky;top:0;background:var(--off)}
+dialog .txt{padding:22px;display:flex;flex-direction:column;gap:14px}
+dialog .txt h3{margin-top:10px}
+dialog .txt ul{margin:0;padding-left:20px}
+.tool{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;border-bottom:1px solid var(--line);cursor:pointer}
+.tool input{width:24px;height:24px;flex:none;accent-color:var(--ink)}
+.big main,.big header,.big footer,.big .log,.big dialog .txt{zoom:1.2}
+@media(max-width:640px){.big .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.big .btn{letter-spacing:.04em}}
+.contrast{--off:#fff;--off2:#fff;--ink:#000;--soft:#000;--line:#000}
+.contrast .singles .sec-head p.sub,.contrast .close p,.contrast footer,.contrast footer .help{color:#fff}
+.contrast .ph,.contrast .chat input{outline:1px solid #000}
+.links a,.links nav a,.links .logo{text-decoration:underline;text-underline-offset:4px}
+.still .rv{opacity:1;transform:none}.still *::before{animation:none!important}.still{scroll-behavior:auto}.still *{transition:none!important;animation:none!important}.still .card:hover .ph img{transform:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="logo" href="#top"><span aria-hidden="true">// </span>GRAVITEE<small>ACTIVEWEAR</small></a>
+  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">MENU</button>
+  <nav aria-label="Main" id="mainNav"><a href="#short">SHORT BANDS</a><a href="#long">LONG BANDS</a><a href="#activewear">ACTIVEWEAR</a><a href="#about">ABOUT</a></nav>
+  <button class="bag" id="openBag" aria-haspopup="dialog" aria-controls="bagPanel" aria-expanded="false">BAG (<span id="count">0</span><span class="sr"> items</span>)</button>
+</header>
+
+<main id="main" tabindex="-1"><span id="top"></span>
+  <section class="hero">
+    <div class="in">
+      <h1>Made for<br>motion</h1>
+      <p>Elevate your everyday movement.</p>
+      <a class="btn inv" href="#short">Explore the collection</a>
+    </div>
+    <div class="pic" role="img" aria-label="Two women squatting in a gym with GRAVITEE loop bands above their knees, one mint and one coral"></div>
+  </section>
+
+  <section class="band" id="short">
+    <div class="wrap">
+      <div class="sec-head"><span class="kick">01 / Train</span><h2>Resistance bands.</h2><p class="sub">Find your resistance. Choose your style.</p></div>
+      <div class="feat" id="packs"></div>
+    </div>
+  </section>
+
+  <section class="band singles">
+    <div class="wrap">
+      <div class="sec-head"><span class="kick">Your band. Your choice.</span><h2>Shop singles.</h2><p class="sub">Individual short bands.</p></div>
+      <div class="sgrid" id="singles"></div>
+    </div>
+  </section>
+
+  <section class="band long" id="long">
+    <div class="wrap">
+      <div class="sec-head"><span class="kick">02 / Strength</span><h2>Long resistance bands.</h2><p class="sub">Choose an individual band for your training routine.</p></div>
+      <div class="lband" id="longs"></div>
+    </div>
+  </section>
+
+  <section class="coming" id="activewear">
+    <div class="vis" role="img" aria-label="Two models in the GRAVITEE long-sleeve wrap romper, one in baby pink and one in black"></div>
+    <div class="t">
+      <span class="kick">03 / Coming soon</span>
+      <h2>Beyond the workout.</h2>
+      <p>Discover the next chapter of GRAVITEE: activewear and studio essentials. Long-sleeve wrap rompers in baby pink and black.</p>
+      <a class="btn line" href="https://www.instagram.com/graviteeactivewear">Follow for the drop<span class="sr"> on Instagram</span></a>
+    </div>
+  </section>
+
+  <section class="band signup" id="subscribe">
+    <div class="wrap">
+      <div class="txt2"><h2>Be first to know.</h2><p>Get an email when new bands and activewear drop.</p></div>
+      <form id="subForm" name="subscribe" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
+        <input type="hidden" name="form-name" value="subscribe">
+        <label class="hp">Leave this empty<input name="company" id="subCompany" tabindex="-1" autocomplete="off"></label>
+        <label class="lbl" for="subEmail">Email address</label>
+        <div class="line1"><input type="email" id="subEmail" name="email" autocomplete="email" required aria-describedby="subMsg"><button class="btn" id="subBtn">Subscribe</button></div>
+        <label class="ok"><input type="checkbox" id="subOk" name="consent" value="yes" required><span>Yes, send me GRAVITEE emails. I can unsubscribe anytime.</span></label>
+        <p class="msg" id="subMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="band close" id="about">
+    <h2>Movement is yours.</h2>
+    <p>Fitness essentials for every rep, every stretch and every day.</p>
+    <div class="row"><a class="btn inv" href="https://www.instagram.com/graviteeactivewear">Instagram</a><a class="btn inv" href="https://www.tiktok.com/@graviteeactivewear">TikTok</a></div>
+  </section>
+</main>
+
+<footer aria-label="Site footer">
+  <span class="logo"><span aria-hidden="true">// </span>GRAVITEE<small>ACTIVEWEAR</small></span>
+  <a href="mailto:info@graviteeactivewear.com" style="color:var(--off)">info@graviteeactivewear.com</a>
+  <span>© 2026 GRAVITEE Activewear</span>
+  <nav aria-label="Policies and settings"><button type="button" data-dlg="shipDlg">Shipping and returns</button><button type="button" data-dlg="privacyDlg">Privacy policy</button><button type="button" id="cookieOpen">Cookie settings</button><button type="button" data-dlg="a11yDlg">Accessibility</button></nav>
+  <p class="help">Need help using this site, or something hard to read? Email us and we will help you place your order.</p>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="bagPanel" role="dialog" aria-modal="true" aria-labelledby="bagTitle" inert>
+  <div class="dh"><h3 id="bagTitle">Your bag</h3><button class="x" id="closeBag" aria-label="Close bag">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df"><div class="totals" id="totals"></div>
+  <fieldset class="fl" id="fl" hidden><legend>Shipping to</legend><label><input type="radio" name="fl" value="1"> Florida</label><label><input type="radio" name="fl" value="0"> Another US state</label></fieldset>
+  <button class="btn" id="checkout">Checkout</button><button type="button" data-dlg="shipDlg" style="background:none;border:0;min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:4px">Shipping and returns</button><p class="msg" id="msg" role="status"></p></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<button class="fab" id="a11yBtn" type="button" data-dlg="a11yDlg" aria-label="Accessibility settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4" r="1.6"/><path d="M4 9l8 1.5L20 9M12 10.5V15M12 15l-3.5 6M12 15l3.5 6"/></svg></button>
+<button class="fab" id="chatBtn" type="button" aria-expanded="false" aria-controls="chat">Chat with us</button>
+<section class="chat" id="chat" role="dialog" aria-labelledby="chatTitle" hidden>
+  <div class="top"><h3 id="chatTitle">GRAVITEE help</h3><button class="x" id="chatClose" type="button" aria-label="Close chat">×</button></div>
+  <div class="log" id="log" role="log" aria-live="polite" tabindex="0" aria-label="Chat messages"><p>Hi! I'm GRAVITEE's automated helper. Ask me about our bands, activewear or how to use the site.</p></div>
+  <div class="quick" id="quick"></div>
+  <form id="chatForm"><label class="sr" for="chatIn">Your question</label><input id="chatIn" autocomplete="off" maxlength="300" placeholder="Type your question"><button class="btn">Send</button></form>
+</section>
+
+<dialog id="a11yDlg" aria-labelledby="a11yT">
+  <div class="dh"><h3 id="a11yT">Accessibility</h3><button class="x" type="button" data-close aria-label="Close accessibility settings">×</button></div>
+  <div class="txt">
+    <div>
+      <label class="tool">Larger text<input type="checkbox" id="setBig" data-set="big"></label>
+      <label class="tool">High contrast<input type="checkbox" id="setContrast" data-set="contrast"></label>
+      <label class="tool">Underline links<input type="checkbox" id="setLinks" data-set="links"></label>
+      <label class="tool">Stop motion<input type="checkbox" id="setStill" data-set="still"></label>
+    </div>
+    <button class="btn line" type="button" id="setReset">Reset settings</button>
+    <h3>Our commitment</h3>
+    <p>We want everyone to be able to shop GRAVITEE, including people with disabilities. We are working toward the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA.</p>
+    <p>The site includes keyboard controls, a skip link, image descriptions and labels for screen readers. We are still improving it, so some parts may not work perfectly for everyone.</p>
+    <h3>Need help?</h3>
+    <p>Email <a href="mailto:info@graviteeactivewear.com">info@graviteeactivewear.com</a> and tell us what you were trying to do. We will help you another way.</p>
+  </div>
+</dialog>
+
+<dialog id="shipDlg" aria-labelledby="shipT">
+  <div class="dh"><h3 id="shipT">Shipping and returns</h3><button class="x" type="button" data-close aria-label="Close shipping and returns">×</button></div>
+  <div class="txt">
+    <h3>Shipping</h3>
+    <ul><li>Shipping is $6.95, or free on orders of $35 or more.</li><li>We ship within the United States only.</li><li>Please allow 5 to 7 business days for us to process your order before it ships. Delivery time is extra and depends on the carrier and where you live.</li><li>We email you a tracking number when your order ships.</li></ul>
+    <h3>Returns</h3>
+    <ul><li>You can return unused bands in their original packaging within 30 days of delivery.</li><li>For hygiene and safety, we can't take back used or washed bands unless they are defective.</li><li>Return shipping is not free. We email you a return label and deduct its cost from your refund. We don't deduct it if we sent the wrong item or it arrived damaged or defective.</li><li>Original shipping charges are not refundable, unless the mistake was ours.</li><li>We refund your original card within 7 business days after we receive your return.</li></ul>
+    <p>To start a return, email <a href="mailto:info@graviteeactivewear.com">info@graviteeactivewear.com</a> with your order number.</p>
+    <h3>Damaged or wrong items</h3>
+    <p>Email us a photo within 7 days of delivery. We will replace the item or refund you.</p>
+    <h3>Cancellations</h3>
+    <p>Email us before your order ships and we will cancel it for a full refund.</p>
+    <h3>Band safety</h3>
+    <p>Check your band before each use. Stop using it if it is torn, fraying or stretched out. If you are injured or pregnant, talk to your doctor before you start.</p>
+  </div>
+</dialog>
+
+<dialog id="privacyDlg" aria-labelledby="privT">
+  <div class="dh"><h3 id="privT">Privacy policy</h3><button class="x" type="button" data-close aria-label="Close privacy policy">×</button></div>
+  <div class="txt">
+    <p>Last updated December 27, 2026</p>
+    <p>This policy explains what GRAVITEE Activewear does with information when you use this site.</p>
+    <h3>What is saved on your device</h3>
+    <ul><li>Your cookie choice.</li><li>Your bag and accessibility settings, only if you allow it.</li></ul>
+    <p>This stays in your browser. We do not receive it. You can change your choice under Cookie settings at the bottom of the site.</p>
+    <h3>Help chat</h3>
+    <p>The chat is automated and runs in your browser. Your messages are not sent to us, and they clear when you reload or leave the page.</p>
+    <h3>When you email us</h3>
+    <p>We receive your email address and whatever you write. We use it to answer you.</p>
+    <h3>When you subscribe</h3>
+    <p>We receive your email address and use it to send you GRAVITEE news and offers. You can unsubscribe anytime, or email us and we will remove you.</p>
+    <h3>Other companies</h3>
+    <p>Our fonts load from Google, which receives your IP address and basic browser details. The company hosting this site may also process basic technical information to deliver it. Instagram and TikTok have their own privacy policies, which apply when you follow our links.</p>
+    <h3>Ads and tracking</h3>
+    <p>We do not use advertising or tracking cookies on this site.</p>
+    <h3>Orders and payments</h3>
+    <p>Checkout is not open, so this site does not collect payment or shipping details. We will update this policy before it does.</p>
+    <h3>Your questions and requests</h3>
+    <p>To ask what information we have about you, or to ask us to correct or delete it, email <a href="mailto:info@graviteeactivewear.com">info@graviteeactivewear.com</a>.</p>
+  </div>
+</dialog>
+<div class="cookie" id="cookie" role="region" aria-label="Cookie notice" hidden>
+  <p>May we save your bag and accessibility settings on this device for your next visit? We don't use ad or tracking cookies. <button type="button" data-dlg="privacyDlg" style="background:none;border:0;padding:4px 0;text-decoration:underline">Privacy policy</button></p>
+  <button class="btn inv" id="cookieOk">Allow</button>
+  <button class="btn inv" id="cookieNo">Don't save</button>
+</div>
+
+<script>
+{
+const PACKS=[
+ {n:'The Pastel Edit',m:'3-pack · Mint, pink, coral',img:'images/pack-pastel.jpg'},
+ {n:'The Violet Edit',m:'3-pack · Three purple tones',img:'images/pack-violet.jpg'},
+ {n:'The Monochrome Edit',m:'3-pack · Black and white leopard',img:'images/pack-monochrome.jpg'},
+ {n:'The Wild Edit',m:'3-pack · Multicolor leopard',img:'images/pack-wild.jpg'}
+];
+const SINGLES=[['Pink','images/single-pink.jpg'],['Purple','images/single-purple.jpg'],['Green','images/single-green.jpg']];
+const LONGS=[
+ {id:'leo',n:'The Leopard Edit',m:'Long resistance band · Leopard print',cols:[['Orange leopard','#e7a033','images/long-orange.jpg'],['Gray leopard','radial-gradient(circle at 35% 40%,#222 18%,#cfcac4 20%)','images/long-gray.jpg'],['Mint leopard','radial-gradient(circle at 30% 35%,#b9a2e6 16%,transparent 18%),radial-gradient(circle at 68% 62%,#8fd6b8 16%,#f3efe6 18%)','images/long-mint.jpg']]}
+];
+const LV=['Light','Medium','Heavy'];
+// LAUNCH SETTINGS. Prices are in dollars; null hides the price. Checkout stays off until CHECKOUT_URL is set.
+const PRICE={pack:24.99,single:12.95,long:19.99};
+const SHIP={fee:6.95,freeOver:35}; // also update the shipping policy text and chat answer
+const CHECKOUT_URL='';
+// Set to true once the site is live on Netlify with form detection on. Sign-ups are not saved while this is false.
+const SIGNUP_ON=false;
+const money=n=>'$'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');
+const priceTag=k=>PRICE[k]==null?'':`<p class="price">${money(PRICE[k])}</p>`;
+const slug=t=>t.toLowerCase().replace(/^the /,'').replace(/ edit$/,'').replace(/[^a-z0-9]+/g,'-');
+const $=i=>document.getElementById(i);
+const st={coll:0,single:0,leo:{c:-1,l:0}};
+let bag=[];try{bag=JSON.parse(localStorage.getItem('gv_bag4')||'[]').filter(b=>b&&b.sku)}catch(e){}
+const allowed=()=>{try{return localStorage.getItem('gv_cookie_ok')==='1'}catch(e){return false}};
+const save=()=>{if(allowed())try{localStorage.setItem('gv_bag4',JSON.stringify(bag))}catch(e){}};
+const soon=t=>`<div class="soon"><div class="disc"></div><span class="logo">// GRAVITEE</span><small>${t}</small></div>`;
+
+$('packs').innerHTML=PACKS.map((p,i)=>`<article class="card"><div class="ph"><img src="${p.img}" alt="${p.n}, ${p.m}"></div>
+ <div class="row"><div><h3>${p.n}</h3><p class="meta" style="margin-top:4px">${p.m}</p><p class="meta" style="margin-top:4px;color:var(--ink);font-weight:600">Light / Medium / Heavy</p>${priceTag('pack')}</div><button class="btn" data-pack="${i}" aria-label="Add to bag: ${p.n}">Add to bag</button></div></article>`).join('');
+function drawSingles(){$('singles').innerHTML=SINGLES.map((x,i)=>`<article class="card"><div class="ph" style="aspect-ratio:1"><img src="${x[1]}" alt="Single ${x[0].toLowerCase()} short loop band"></div><h3>${x[0]}</h3>${priceTag('single')}<button class="btn inv" data-s="${i}" aria-label="Add to bag: ${x[0]} single band">Add to bag</button></article>`).join('')}
+function drawLongs(){
+ const fa=document.activeElement,fk=fa&&$('longs').contains(fa)?['c','lv','long'].map(k=>fa.dataset[k]!==undefined?`[data-${k}="${fa.dataset[k]}"]`:'').join(''):'';
+ const c=st.coll, p=LONGS[c], s2=st[p.id];
+ const pick=s2.c>=0?p.cols[s2.c]:null;
+ $('longs').innerHTML=`<img src="${pick?pick[2]:'images/long-leopard-bands.jpg'}" alt="${pick?pick[0]+' long resistance band':'Leopard-print long resistance bands'}">
+ <div class="opts">
+ <div><h3>${p.n}</h3><p class="meta" style="color:var(--soft);font-size:14px;margin-top:4px">${p.m}</p>${priceTag('long')}</div>
+ ${p.cols?`<span class="lab" aria-hidden="true">Color · ${pick?pick[0]:'Tap to see each print'}</span><div class="cols" role="group" aria-label="Color">${p.cols.map((x,k)=>`<button data-l="${p.id}" data-c="${k}" aria-pressed="${k===s2.c}" aria-label="${x[0]}"><i style="background:${x[1]}"></i></button>`).join('')}</div>`:''}
+ <span class="lab" aria-hidden="true">Resistance</span>
+ <div class="levels" role="group" aria-label="Resistance">${LV.map((l,k)=>`<button class="lv" data-l="${p.id}" data-lv="${k}" aria-pressed="${k===s2.l}">${l}</button>`).join('')}</div>
+ <button class="btn" data-long="${p.id}" aria-label="Add to bag: ${p.n} long band">Add to bag</button></div>`;
+ if(fk){const n=$('longs').querySelector(fk);if(n)n.focus()}
+}
+function add(name,v,sku,k){const f=bag.find(b=>b.sku===sku);f?f.q++:bag.push({n:name,v,sku,k,q:1});save();drawBag();toast(name+' added to bag')}
+function drawBag(){
+ $('count').textContent=bag.reduce((a,b)=>a+b.q,0);
+ $('items').innerHTML=bag.length?bag.map((b,i)=>`<div class="it"><div><strong>${b.n}</strong><small>${b.v}${PRICE[b.k]!=null?' · '+money(PRICE[b.k]):''}</small></div><div class="q"><button data-i="${i}" data-d="-1" aria-label="One less">−</button><span>${b.q}</span><button data-i="${i}" data-d="1" aria-label="One more">+</button></div></div>`).join(''):'<p class="empty">Your bag is empty.</p>';
+ $('msg').textContent='';
+ const priced=bag.length&&bag.every(b=>PRICE[b.k]!=null), sub=priced?bag.reduce((a,b)=>a+PRICE[b.k]*b.q,0):0;
+ $('totals').innerHTML=priced?`<div><span>Subtotal</span><span>${money(sub)}</span></div>`+(SHIP.fee!=null?`<div><span>Shipping</span><span>${SHIP.freeOver!=null&&sub>=SHIP.freeOver?'Free':money(SHIP.fee)}</span></div>`:'')+(SHIP.freeOver!=null&&sub<SHIP.freeOver?`<p>Free shipping on orders of ${money(SHIP.freeOver)} or more.</p>`:''):'';
+ $('fl').hidden=!(CHECKOUT_URL&&bag.length);
+}
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
+let lastFocus=null;
+const open=v=>{const d=$('bagPanel');document.body.classList.toggle('open',v);d.inert=!v;$('openBag').setAttribute('aria-expanded',v);
+ if(v){lastFocus=document.activeElement;setTimeout(()=>$('closeBag').focus(),50)}else if(lastFocus){lastFocus.focus();lastFocus=null}};
+$('bagPanel').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...$('bagPanel').querySelectorAll('button')];const a=f[0],z=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+try{if(!localStorage.getItem('gv_cookie_ok'))$('cookie').hidden=false}catch(e){$('cookie').hidden=false}
+$('cookieOk').onclick=()=>{$('cookie').hidden=true;try{localStorage.setItem('gv_cookie_ok','1')}catch(e){}save();saveSet()};
+$('cookieNo').onclick=()=>{$('cookie').hidden=true;try{localStorage.setItem('gv_cookie_ok','0');localStorage.removeItem('gv_bag4');localStorage.removeItem('gv_access')}catch(e){}};
+$('cookieOpen').onclick=()=>{$('cookie').hidden=false;$('cookieOk').focus()};
+
+// Accessibility settings
+const sets=[...document.querySelectorAll('[data-set]')],root=document.documentElement;
+const applySet=()=>sets.forEach(i=>root.classList.toggle(i.dataset.set,i.checked));
+function saveSet(){if(allowed())try{localStorage.setItem('gv_access',JSON.stringify(sets.filter(i=>i.checked).map(i=>i.dataset.set)))}catch(e){}}
+try{const on=JSON.parse(localStorage.getItem('gv_access')||'[]');sets.forEach(i=>i.checked=on.includes(i.dataset.set))}catch(e){}
+applySet();
+sets.forEach(i=>i.onchange=()=>{applySet();saveSet()});
+$('setReset').onclick=()=>{sets.forEach(i=>i.checked=false);applySet();saveSet()};
+
+// Privacy and accessibility windows
+document.querySelectorAll('[data-dlg]').forEach(b=>b.onclick=()=>$(b.dataset.dlg).showModal());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
+
+// Help chat: edit the answers here. The first match wins.
+const MAIL='info@graviteeactivewear.com';
+const ANSWERS=[
+ [/latex|allerg|material|fabric|made of/,`I don't have material details, so please check before you buy if you have an allergy or sensitivity. Email ${MAIL}.`],
+ [/injur|pain|pregnan|surgery|doctor|medical/,`I can't give medical advice. Please check with your doctor or physical therapist before using resistance bands.`],
+ [/accessib|disab|handicap|screen reader|larger text|bigger text|contrast|hard to (see|read)/,`Tap the round person button at the bottom left for larger text, high contrast, underlined links and less motion. For more help, email ${MAIL}.`],
+ [/privacy|cookie|my data|tracking/,`We don't use ad or tracking cookies. You'll find the Privacy policy and Cookie settings at the bottom of the site.`],
+ [/damag|defect|broken|wrong (item|band|order|color)|\btorn|ripped/,`Sorry about that! Email a photo to ${MAIL} within 7 days of delivery, and we'll replace the item or refund you.`],
+ [/cancel/,`Email ${MAIL} before your order ships and we'll cancel it for a full refund.`],
+ [/return|refund|exchange/,`You can return unused bands in their original packaging within 30 days of delivery. The cost of return shipping is deducted from your refund. Email ${MAIL} with your order number to start. See Shipping and returns at the bottom of the site for details.`],
+ [/ship|deliver|track/,`Shipping is $6.95, or free on orders of $35 or more. We ship within the United States. Please allow 5 to 7 business days for us to process your order, plus delivery time.`],
+ [/price|cost|how much|discount|sale\b/,`Short band 3-packs are ${money(PRICE.pack)}, single short bands are ${money(PRICE.single)} and long bands are ${money(PRICE.long)}. Shipping is ${money(SHIP.fee)}, or free on orders of ${money(SHIP.freeOver)} or more.`],
+ [/checkout|check out|\bpay|order|\bbuy|purchase/,`You can add items to your bag now, but checkout isn't open yet. Email ${MAIL} if you have a question about ordering.`],
+ [/romper|activewear|cloth|outfit|legging|\bsize|sizing/,`Our activewear is coming soon, starting with long-sleeve wrap rompers in baby pink and black. Sizes aren't posted yet.`],
+ [/light|medium|heavy|which band|what band|beginner|resistance level|start with/,`Each short band 3-pack has a light, medium and heavy band. Long bands come in all three strengths too. If you're new to bands, light is a good place to start. Move up when you can finish your reps with control.`],
+ [/long/,`Our long bands come in orange, gray and mint leopard, each in light, medium or heavy.`],
+ [/single|short|loop/,`Single short bands come in pink, purple and green. Short bands also come in 3-packs.`],
+ [/pack|\bset\b|pastel|violet|mono|wild|leopard/,`We have four short band 3-packs: Pastel, Violet, Monochrome and Wild. Each has a light, medium and heavy band. Long bands come in leopard prints too.`],
+ [/band|sell|product/,`We have short band 3-packs, single short bands and long resistance bands. Activewear is coming soon.`],
+ [/subscri|newsletter|sign ?up|mailing list/,`You can join our email list in the "Be first to know" section near the bottom of the page.`],
+ [/contact|email|human|person|agent|talk|phone|call|help/,`You can reach the GRAVITEE team at ${MAIL}.`],
+ [/thank/,`You're welcome!`],
+ [/^(hi|hey|hello|good (morning|afternoon|evening))\b/,`Hi! What can I help you find?`]
+];
+const say=(t,me)=>{const p=document.createElement('p');if(me)p.className='me';const s=document.createElement('span');s.className='sr';s.textContent=me?'You: ':'GRAVITEE: ';p.append(s,t);$('log').append(p);$('log').scrollTop=$('log').scrollHeight};
+const ask=q=>{say(q,true);const t=q.toLowerCase(),a=ANSWERS.find(x=>x[0].test(t));say(a?a[1]:`I don't have an answer for that. Email ${MAIL} and the team can help.`)};
+$('quick').innerHTML=['Which band should I start with?','When is activewear coming?','Contact the team'].map(q=>`<button type="button">${q}</button>`).join('');
+$('quick').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
+$('chatForm').onsubmit=e=>{e.preventDefault();const q=$('chatIn').value.trim();if(!q)return;$('chatIn').value='';ask(q)};
+const chatOpen=v=>{$('chat').hidden=!v;$('chatBtn').setAttribute('aria-expanded',v);$(v?'chatIn':'chatBtn').focus()};
+$('chatBtn').onclick=()=>chatOpen($('chat').hidden);$('chatClose').onclick=()=>chatOpen(false);
+$('chat').addEventListener('keydown',e=>{if(e.key==='Escape')chatOpen(false)});
+
+// Email signup
+$('subForm').onsubmit=async e=>{
+ e.preventDefault();const f=e.target,m=$('subMsg');
+ if(!$('subEmail').value.trim()||!$('subEmail').checkValidity()){m.textContent='Enter a valid email address.';$('subEmail').focus();return}
+ if(!$('subOk').checked){m.textContent='Check the box so we know it is OK to email you.';$('subOk').focus();return}
+ if(!SIGNUP_ON){m.textContent='Preview only: sign-ups are not turned on yet.';return}
+ $('subBtn').disabled=true;m.textContent='Signing you up…';
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;f.reset();m.textContent="You're on the list. Thank you!"}
+ catch(x){m.textContent='That did not go through. Please try again.'}
+ $('subBtn').disabled=false};
+window.claude?.hot?.snapshot?.(()=>({chat:$('chatIn').value,email:$('subEmail').value}));
+window.claude?.hot?.ready?.(d=>{if(d?.email)$('subEmail').value=d.email;if(d?.chat){$('chatIn').value=d.chat;chatOpen(true)}});
+
+const packClick=e=>{const b=e.target.closest('[data-pack]');if(b){const p=PACKS[+b.dataset.pack];add(p.n,p.m,'pack-'+slug(p.n),'pack')}};$('packs').addEventListener('click',packClick);
+$('singles').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){const c=SINGLES[+b.dataset.s][0];add('Single short band',c,'single-'+slug(c),'single')}});
+
+$('longs').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.coll){st.coll=+b.dataset.coll;drawLongs();return}
+ if(b.dataset.c){st[b.dataset.l].c=+b.dataset.c;drawLongs();return}
+ if(b.dataset.lv){st[b.dataset.l].l=+b.dataset.lv;drawLongs();return}
+ if(b.dataset.long){const p=LONGS.find(x=>x.id===b.dataset.long),s=st[p.id];if(s.c<0){toast('Choose a color first');return}add(p.n,p.cols[s.c][0]+' · '+LV[s.l],'long-'+slug(p.cols[s.c][0].split(' ')[0])+'-'+slug(LV[s.l]),'long')}
+});
+$('items').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const it=bag[+b.dataset.i];it.q+=+b.dataset.d;if(it.q<1)bag.splice(+b.dataset.i,1);save();drawBag()});
+$('openBag').onclick=()=>open(true);$('closeBag').onclick=()=>open(false);$('scrim').onclick=()=>open(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))open(false)});
+$('checkout').onclick=async()=>{
+ const m=$('msg');if(!bag.length){m.textContent='Add a band first.';return}
+ if(!CHECKOUT_URL){m.textContent='Preview only: checkout is not turned on yet.';return}
+ const pick=document.querySelector('input[name=fl]:checked');if(!pick){m.textContent='Choose where your order ships.';return}
+ const btn=$('checkout');btn.disabled=true;m.textContent='Opening secure checkout…';
+ try{const r=await fetch(CHECKOUT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:bag.map(b=>({v:b.sku,q:b.q})),fl:pick.value==='1'})});
+  const d=await r.json();if(d.url){location.href=d.url;return}m.textContent=d.error||'Checkout is not available right now.'}
+ catch(e){m.textContent='Checkout is not available right now. Please try again in a minute.'}
+ btn.disabled=false};
+drawSingles();drawLongs();drawBag();
+// Phone menu
+const hdr=document.querySelector('header'),menu=v=>{hdr.classList.toggle('nav-open',v);$('menuBtn').setAttribute('aria-expanded',v);$('menuBtn').textContent=v?'CLOSE':'MENU'};
+$('menuBtn').onclick=()=>menu(!hdr.classList.contains('nav-open'));
+$('mainNav').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&hdr.classList.contains('nav-open')){menu(false);$('menuBtn').focus()}});
+
+// Fade sections in as they scroll into view
+if('IntersectionObserver' in window){
+ const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.08});
+ document.querySelectorAll('.sec-head,.feat .card,.sgrid .card,.lband,.coming .vis,.coming .t>*,.close>*').forEach(x=>{x.classList.add('rv');rvObs.observe(x)});
+}
+}
+</script>
+</body>
+</html>
