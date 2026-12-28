@@ -383,7 +383,7 @@ const PACKS=[
  {n:'The Monochrome Edit',m:'3-pack · Black and white leopard',img:'images/pack-monochrome.jpg'},
  {n:'The Wild Edit',m:'3-pack · Multicolor leopard',img:'images/pack-wild.jpg'}
 ];
-const SINGLES=[['Pink','images/single-pink.jpg',null],['Purple','images/single-purple.jpg',null],['Green','images/single-green.jpg','Light']]; // third value = resistance level
+const SINGLES=[['Pink','images/single-pink.jpg','Medium'],['Purple','images/single-purple.jpg','Heavy'],['Green','images/single-green.jpg','Light']]; // third value = resistance level
 const LONGS=[
  {id:'leo',n:'The Leopard Edit',m:'Long resistance band · Leopard print',cols:[['Orange leopard','#e7a033','images/long-orange.jpg'],['Gray leopard','radial-gradient(circle at 35% 40%,#222 18%,#cfcac4 20%)','images/long-gray.jpg'],['Mint leopard','radial-gradient(circle at 30% 35%,#b9a2e6 16%,transparent 18%),radial-gradient(circle at 68% 62%,#8fd6b8 16%,#f3efe6 18%)','images/long-mint.jpg']]}
 ];
@@ -406,7 +406,7 @@ const soon=t=>`<div class="soon"><div class="disc"></div><span class="logo">// G
 
 $('packs').innerHTML=PACKS.map((p,i)=>`<article class="card"><div class="ph"><img src="${p.img}" alt="${p.n}, ${p.m}"></div>
  <div class="row"><div><h3>${p.n}</h3><p class="meta" style="margin-top:4px">${p.m}</p><p class="meta" style="margin-top:4px;color:var(--ink);font-weight:600">Light / Medium / Heavy</p>${priceTag('pack')}</div><button class="btn" data-pack="${i}" aria-label="Add to bag: ${p.n}">Add to bag</button></div></article>`).join('');
-function drawSingles(){$('singles').innerHTML=SINGLES.map((x,i)=>`<article class="card"><div class="ph" style="aspect-ratio:1"><img src="${x[1]}" alt="Single ${x[0].toLowerCase()} short loop band"></div><h3>${x[0]}</h3>${x[2]?`<p class="meta" style="margin-top:-6px;color:#bdb6ae">${x[2]} resistance</p>`:''}${priceTag('single')}<button class="btn inv" data-s="${i}" aria-label="Add to bag: ${x[0]} single band">Add to bag</button></article>`).join('')}
+function drawSingles(){$('singles').innerHTML=SINGLES.map((x,i)=>`<article class="card"><div class="ph" style="aspect-ratio:1"><img src="${x[1]}" alt="Single ${x[0].toLowerCase()} short loop band"></div><h3>${x[0]}</h3>${x[2]?`<p class="meta" style="margin-top:-6px;color:#bdb6ae">${x[2]}</p>`:''}${priceTag('single')}<button class="btn inv" data-s="${i}" aria-label="Add to bag: ${x[0]} single band">Add to bag</button></article>`).join('')}
 function drawLongs(){
  const fa=document.activeElement,fk=fa&&$('longs').contains(fa)?['c','lv','long'].map(k=>fa.dataset[k]!==undefined?`[data-${k}="${fa.dataset[k]}"]`:'').join(''):'';
  const c=st.coll, p=LONGS[c], s2=st[p.id];
@@ -468,9 +468,9 @@ const ANSWERS=[
  [/price|cost|how much|discount|sale\b/,`Short band 3-packs are ${money(PRICE.pack)}, single short bands are ${money(PRICE.single)} and long bands are ${money(PRICE.long)}. Shipping is ${money(SHIP.fee)}, or free on orders of ${money(SHIP.freeOver)} or more.`],
  [/checkout|check out|\bpay|order|\bbuy|purchase/,`Add bands to your bag, then tap Checkout. You'll pay on a secure Square page and get a receipt by email. Questions about an order? Email ${MAIL}.`],
  [/romper|activewear|cloth|outfit|legging|\bsize|sizing/,`Our activewear is coming soon, starting with long-sleeve wrap rompers in baby pink and black. Sizes aren't posted yet.`],
- [/light|medium|heavy|which band|what band|beginner|resistance level|start with/,`Each short band 3-pack has a light, medium and heavy band. Long bands come in all three strengths too. If you're new to bands, light is a good place to start. Move up when you can finish your reps with control.`],
+ [/light|medium|heavy|which band|what band|beginner|resistance level|start with/,`Each short band 3-pack has a light, medium and heavy band. Single short bands are green (light), pink (medium) and purple (heavy). Long bands come in all three strengths too. If you're new to bands, light is a good place to start. Move up when you can finish your reps with control.`],
  [/long/,`Our long bands come in orange, gray and mint leopard, each in light, medium or heavy.`],
- [/single|short|loop/,`Single short bands come in pink, purple and green. Short bands also come in 3-packs.`],
+ [/single|short|loop/,`Single short bands come in three strengths: green is light, pink is medium and purple is heavy. Short bands also come in 3-packs.`],
  [/pack|\bset\b|pastel|violet|mono|wild|leopard/,`We have four short band 3-packs: Pastel, Violet, Monochrome and Wild. Each has a light, medium and heavy band. Long bands come in leopard prints too.`],
  [/band|sell|product/,`We have short band 3-packs, single short bands and long resistance bands. Activewear is coming soon.`],
  [/subscri|newsletter|sign ?up|mailing list/,`You can join our email list in the "Be first to know" section near the bottom of the page.`],

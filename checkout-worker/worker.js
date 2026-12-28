@@ -18,8 +18,8 @@ const PACK = 2499, SINGLE = 1295, LONG = 1999;
 const SKUS = {
   'pack-pastel': ['The Pastel Edit 3-pack', PACK], 'pack-violet': ['The Violet Edit 3-pack', PACK],
   'pack-monochrome': ['The Monochrome Edit 3-pack', PACK], 'pack-wild': ['The Wild Edit 3-pack', PACK],
-  'single-pink': ['Single short band, Pink', SINGLE], 'single-purple': ['Single short band, Purple', SINGLE],
-  'single-green': ['Single short band, Green', SINGLE]
+  'single-pink': ['Single short band, Pink (Medium)', SINGLE], 'single-purple': ['Single short band, Purple (Heavy)', SINGLE],
+  'single-green': ['Single short band, Green (Light)', SINGLE]
 };
 for (const c of ['orange', 'gray', 'mint']) for (const l of ['light', 'medium', 'heavy'])
   SKUS[`long-${c}-${l}`] = [`The Leopard Edit long band, ${c[0].toUpperCase() + c.slice(1)} leopard, ${l[0].toUpperCase() + l.slice(1)}`, LONG];
