@@ -427,7 +427,8 @@ function drawBag(){
  $('msg').textContent='';
  const priced=bag.length&&bag.every(b=>PRICE[b.k]!=null), sub=priced?bag.reduce((a,b)=>a+PRICE[b.k]*b.q,0):0;
  $('totals').innerHTML=priced?`<div><span>Subtotal</span><span>${money(sub)}</span></div>`+(SHIP.fee!=null?`<div><span>Shipping</span><span>${SHIP.freeOver!=null&&sub>=SHIP.freeOver?'Free':money(SHIP.fee)}</span></div>`:'')+(SHIP.freeOver!=null&&sub<SHIP.freeOver?`<p>Free shipping on orders of ${money(SHIP.freeOver)} or more.</p>`:''):'';
- $('fl').hidden=!(CHECKOUT_URL&&bag.length);
+ $('fl').hidden=!(CHECKOUT_URL&&bag.length)||$('fl').dataset.off==='1';
+ if($('fl').dataset.off==='1'&&bag.length)$('msg').textContent='Online checkout opens soon. Email info@graviteeactivewear.com to order now.';
 }
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
 let lastFocus=null;
@@ -522,6 +523,9 @@ $('checkout').onclick=async()=>{
  catch(e){m.textContent='Checkout is not available right now. Please try again in a minute.'}
  btn.disabled=false};
 drawSingles();drawLongs();drawBag();
+// Ask the checkout service if Square card payments are on; until they are, the bag says checkout opens soon.
+let payOn=null;
+if(CHECKOUT_URL)fetch(CHECKOUT_URL).then(r=>r.json()).then(d=>{payOn=!!d.card_payments_on;if(!payOn){const c=$('checkout');c.disabled=true;c.textContent='Checkout opens soon';c.style.opacity='.55';$('fl').hidden=true;$('fl').dataset.off='1'}}).catch(()=>{});
 // Phone menu
 const hdr=document.querySelector('header'),menu=v=>{hdr.classList.toggle('nav-open',v);$('menuBtn').setAttribute('aria-expanded',v);$('menuBtn').textContent=v?'CLOSE':'MENU'};
 $('menuBtn').onclick=()=>menu(!hdr.classList.contains('nav-open'));
