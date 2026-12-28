@@ -63,11 +63,11 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(origin) });
     if (req.method !== 'POST') return reply({ ok: true, service: 'GRAVITEE checkout', paused: CHECKOUT_PAUSED, ...(env.SQUARE_TOKEN ? await (async () => { const l = await getLocation(env); return { square_connected: !!l, card_payments_on: !CHECKOUT_PAUSED && !!(l && l.cards) }; })() : { square_connected: false }) }, 200, origin);
     if (!ALLOWED_ORIGINS.includes(origin)) return reply({ error: 'Not allowed.' }, 403, origin);
-    if (CHECKOUT_PAUSED) return reply({ error: 'Online checkout opens soon. Email info@graviteeactivewear.com to order.' }, 503, origin);
+    if (CHECKOUT_PAUSED) return reply({ error: 'Online checkout opens soon.' }, 503, origin);
     if (!env.SQUARE_TOKEN) return reply({ error: 'Checkout is not open yet.' }, 503, origin);
     const location = await getLocation(env);
     if (!location) return reply({ error: 'Checkout is busy right now. Please try again in a minute.' }, 502, origin);
-    if (!location.cards) return reply({ error: 'Online checkout opens soon. Email info@graviteeactivewear.com to order.' }, 503, origin);
+    if (!location.cards) return reply({ error: 'Online checkout opens soon.' }, 503, origin);
 
     let items, florida;
     try { const b = await req.json(); items = b.items; florida = b.fl === true; } catch (e) { return reply({ error: 'Your bag could not be read.' }, 400, origin); }

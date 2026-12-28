@@ -288,7 +288,7 @@ dialog .txt ul{margin:0;padding-left:20px}
   <a href="mailto:info@graviteeactivewear.com" style="color:var(--off)">info@graviteeactivewear.com</a>
   <span>© 2026 GRAVITEE Activewear</span>
   <nav aria-label="Policies and settings"><button type="button" data-dlg="shipDlg">Shipping and returns</button><button type="button" data-dlg="privacyDlg">Privacy policy</button><button type="button" id="cookieOpen">Cookie settings</button><button type="button" data-dlg="a11yDlg">Accessibility</button></nav>
-  <p class="help">Need help using this site, or something hard to read? Email us and we will help you place your order.</p>
+  <p class="help">Need help using this site, or something hard to read? Email us and we will help.</p>
 </footer>
 
 <div class="scrim" id="scrim"></div>
@@ -428,7 +428,7 @@ function drawBag(){
  const priced=bag.length&&bag.every(b=>PRICE[b.k]!=null), sub=priced?bag.reduce((a,b)=>a+PRICE[b.k]*b.q,0):0;
  $('totals').innerHTML=priced?`<div><span>Subtotal</span><span>${money(sub)}</span></div>`+(SHIP.fee!=null?`<div><span>Shipping</span><span>${SHIP.freeOver!=null&&sub>=SHIP.freeOver?'Free':money(SHIP.fee)}</span></div>`:'')+(SHIP.freeOver!=null&&sub<SHIP.freeOver?`<p>Free shipping on orders of ${money(SHIP.freeOver)} or more.</p>`:''):'';
  $('fl').hidden=!(CHECKOUT_URL&&bag.length)||$('fl').dataset.off==='1';
- if($('fl').dataset.off==='1'&&bag.length)$('msg').textContent='Online checkout opens soon. Email info@graviteeactivewear.com to order now.';
+ if($('fl').dataset.off==='1'&&bag.length)$('msg').textContent='Online checkout opens soon. Follow @graviteeactivewear on Instagram to hear when it opens.';
 }
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
 let lastFocus=null;
@@ -479,7 +479,7 @@ const ANSWERS=[
  [/^(hi|hey|hello|good (morning|afternoon|evening))\b/,`Hi! What can I help you find?`]
 ];
 const say=(t,me)=>{const p=document.createElement('p');if(me)p.className='me';const s=document.createElement('span');s.className='sr';s.textContent=me?'You: ':'GRAVITEE: ';p.append(s,t);$('log').append(p);$('log').scrollTop=$('log').scrollHeight};
-const ask=q=>{say(q,true);const t=q.toLowerCase(),a=ANSWERS.find(x=>x[0].test(t));if(a&&a[1].startsWith('Add bands to your bag')&&payOn===false){say(`Online checkout opens soon. To order now, email ${MAIL}.`);return}say(a?a[1]:`I don't have an answer for that. Email ${MAIL} and the team can help.`)};
+const ask=q=>{say(q,true);const t=q.toLowerCase(),a=ANSWERS.find(x=>x[0].test(t));if(a&&a[1].startsWith('Add bands to your bag')&&payOn===false){say(`Online checkout opens soon. Follow @graviteeactivewear on Instagram to hear when it opens. Questions? Email ${MAIL}.`);return}say(a?a[1]:`I don't have an answer for that. Email ${MAIL} and the team can help.`)};
 $('quick').innerHTML=['Which band should I start with?','When is activewear coming?','Contact the team'].map(q=>`<button type="button">${q}</button>`).join('');
 $('quick').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
 $('chatForm').onsubmit=e=>{e.preventDefault();const q=$('chatIn').value.trim();if(!q)return;$('chatIn').value='';ask(q)};
