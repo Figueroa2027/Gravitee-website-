@@ -40,23 +40,27 @@ const reply = (body, status, origin) =>
 // GRAVITEE's main Square location, looked up once and remembered while the service stays warm.
 let cachedLocation = null;
 async function getLocation(env) {
-  if (cachedLocation) return cachedLocation;
+  if (cachedLocation) return { id: cachedLocation, cards: true };
   const r = await fetch(SQ + '/locations', { headers: { 'Authorization': 'Bearer ' + env.SQUARE_TOKEN, 'Square-Version': VERSION } });
   if (!r.ok) { console.log('locations error', r.status, await r.text()); return null; }
   const list = ((await r.json()).locations || []).filter(l => l.status === 'ACTIVE');
-  cachedLocation = (list.find(l => l.type === 'PHYSICAL') || list[0] || {}).id || null;
-  return cachedLocation;
+  const loc = list.find(l => l.type === 'PHYSICAL') || list[0];
+  if (!loc) return null;
+  const cards = (loc.capabilities || []).includes('CREDIT_CARD_PROCESSING');
+  if (cards) cachedLocation = loc.id; // only remember it once Square has turned on card payments
+  return { id: loc.id, cards };
 }
 
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '';
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(origin) });
-    if (req.method !== 'POST') return reply({ ok: true, service: 'GRAVITEE checkout', square_connected: !!(env.SQUARE_TOKEN && await getLocation(env)) }, 200, origin);
+    if (req.method !== 'POST') return reply({ ok: true, service: 'GRAVITEE checkout', ...(env.SQUARE_TOKEN ? await (async () => { const l = await getLocation(env); return { square_connected: !!l, card_payments_on: !!(l && l.cards) }; })() : { square_connected: false }) }, 200, origin);
     if (!ALLOWED_ORIGINS.includes(origin)) return reply({ error: 'Not allowed.' }, 403, origin);
     if (!env.SQUARE_TOKEN) return reply({ error: 'Checkout is not open yet.' }, 503, origin);
     const location = await getLocation(env);
     if (!location) return reply({ error: 'Checkout is busy right now. Please try again in a minute.' }, 502, origin);
+    if (!location.cards) return reply({ error: 'Online checkout opens soon. Email info@graviteeactivewear.com to order.' }, 503, origin);
 
     let items, florida;
     try { const b = await req.json(); items = b.items; florida = b.fl === true; } catch (e) { return reply({ error: 'Your bag could not be read.' }, 400, origin); }
@@ -78,7 +82,7 @@ export default {
       body: JSON.stringify({
         idempotency_key: crypto.randomUUID(),
         order: {
-          location_id: location,
+          location_id: location.id,
           source: { name: 'graviteeactivewear.com' },
           pricing_options: { auto_apply_taxes: false },
           line_items: skus.map(k => ({ name: SKUS[k][0], quantity: String(qty[k]), base_price_money: { amount: SKUS[k][1], currency: 'USD' }, metadata: { sku: k } })),
