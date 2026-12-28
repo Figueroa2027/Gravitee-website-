@@ -262,7 +262,7 @@ dialog .txt ul{margin:0;padding-left:20px}
     </div>
   </section>
 
-  <section class="band signup" id="subscribe">
+  <section class="band signup" id="subscribe" hidden>
     <div class="wrap">
       <div class="txt2"><h2>Be first to know.</h2><p>Get an email when new bands and activewear drop.</p></div>
       <form id="subForm" name="subscribe" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
@@ -292,13 +292,13 @@ dialog .txt ul{margin:0;padding-left:20px}
 </footer>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="bagPanel" role="dialog" aria-modal="true" aria-labelledby="bagTitle" inert>
+<div class="drawer" id="bagPanel" role="dialog" aria-modal="true" aria-labelledby="bagTitle" inert>
   <div class="dh"><h3 id="bagTitle">Your bag</h3><button class="x" id="closeBag" aria-label="Close bag">×</button></div>
   <div class="items" id="items"></div>
   <div class="df"><div class="totals" id="totals"></div>
   <fieldset class="fl" id="fl" hidden><legend>Shipping to</legend><label><input type="radio" name="fl" value="1"> Florida</label><label><input type="radio" name="fl" value="0"> Another US state</label></fieldset>
   <button class="btn" id="checkout">Checkout</button><button type="button" data-dlg="shipDlg" style="background:none;border:0;min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:4px">Shipping and returns</button><p class="msg" id="msg" role="status"></p></div>
-</aside>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <button class="fab" id="a11yBtn" type="button" data-dlg="a11yDlg" aria-label="Accessibility settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4" r="1.6"/><path d="M4 9l8 1.5L20 9M12 10.5V15M12 15l-3.5 6M12 15l3.5 6"/></svg></button>
@@ -357,10 +357,10 @@ dialog .txt ul{margin:0;padding-left:20px}
     <p>The chat is automated and runs in your browser. Your messages are not sent to us, and they clear when you reload or leave the page.</p>
     <h3>When you email us</h3>
     <p>We receive your email address and whatever you write. We use it to answer you.</p>
-    <h3>When you subscribe</h3>
-    <p>We receive your email address and use it to send you GRAVITEE news and offers. You can unsubscribe anytime, or email us and we will remove you.</p>
+    <h3 class="subOnly" hidden>When you subscribe</h3>
+    <p class="subOnly" hidden>We receive your email address and use it to send you GRAVITEE news and offers. You can unsubscribe anytime, or email us and we will remove you.</p>
     <h3>Other companies</h3>
-    <p>Our fonts load from Google, which receives your IP address and basic browser details. The company hosting this site may also process basic technical information to deliver it. Instagram and TikTok have their own privacy policies, which apply when you follow our links.</p>
+    <p>Our fonts load from Google, which receives your IP address and basic browser details. This site is hosted by GitHub, which processes basic technical information such as your IP address to deliver the pages. When you tap Checkout, your bag (the items and amounts, plus whether you chose Florida or another state) goes through our checkout service on Cloudflare to Square, so Cloudflare also sees basic technical information such as your IP address. Instagram and TikTok have their own privacy policies, which apply when you follow our links.</p>
     <h3>Ads and tracking</h3>
     <p>We do not use advertising or tracking cookies on this site.</p>
     <h3>Orders and payments</h3>
@@ -432,7 +432,7 @@ function drawBag(){
 }
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
 let lastFocus=null;
-const open=v=>{const d=$('bagPanel');document.body.classList.toggle('open',v);d.inert=!v;$('openBag').setAttribute('aria-expanded',v);
+const open=v=>{const d=$('bagPanel');document.body.classList.toggle('open',v);d.inert=!v;document.querySelectorAll('body>header,body>main,body>footer,.fab,.skip,#cookie,#chat').forEach(x=>x.inert=v);$('openBag').setAttribute('aria-expanded',v);
  if(v){lastFocus=document.activeElement;setTimeout(()=>$('closeBag').focus(),50)}else if(lastFocus){lastFocus.focus();lastFocus=null}};
 $('bagPanel').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...$('bagPanel').querySelectorAll('button')];const a=f[0],z=f[f.length-1];
  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
@@ -473,7 +473,7 @@ const ANSWERS=[
  [/single|short|loop/,`Single short bands come in three strengths: mint green is light, pink is medium and purple is heavy. Short bands also come in 3-packs.`],
  [/pack|\bset\b|pastel|violet|mono|wild|leopard/,`We have four short band 3-packs: Pastel, Violet, Monochrome and Wild. Each has a light, medium and heavy band. Long bands come in leopard prints too.`],
  [/band|sell|product/,`We have short band 3-packs, single short bands and long resistance bands. Activewear is coming soon.`],
- [/subscri|newsletter|sign ?up|mailing list/,`You can join our email list in the "Be first to know" section near the bottom of the page.`],
+ [/subscri|newsletter|sign ?up|mailing list/,SIGNUP_ON?`You can join our email list in the "Be first to know" section near the bottom of the page.`:`Our email list is coming soon. For now, follow @graviteeactivewear on Instagram for new drops.`],
  [/contact|email|human|person|agent|talk|phone|call|help/,`You can reach the GRAVITEE team at ${MAIL}.`],
  [/thank/,`You're welcome!`],
  [/^(hi|hey|hello|good (morning|afternoon|evening))\b/,`Hi! What can I help you find?`]
@@ -487,7 +487,8 @@ const chatOpen=v=>{$('chat').hidden=!v;$('chatBtn').setAttribute('aria-expanded'
 $('chatBtn').onclick=()=>chatOpen($('chat').hidden);$('chatClose').onclick=()=>chatOpen(false);
 $('chat').addEventListener('keydown',e=>{if(e.key==='Escape')chatOpen(false)});
 
-// Email signup
+// Email signup (the section and its privacy paragraph show only when SIGNUP_ON is true)
+if(SIGNUP_ON)document.querySelectorAll('#subscribe,.subOnly').forEach(x=>x.hidden=false);
 $('subForm').onsubmit=async e=>{
  e.preventDefault();const f=e.target,m=$('subMsg');
  if(!$('subEmail').value.trim()||!$('subEmail').checkValidity()){m.textContent='Enter a valid email address.';$('subEmail').focus();return}
